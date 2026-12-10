@@ -137,8 +137,10 @@ function bytePath(buf) {
 }
 
 function main() {
-  const name = fs.readdirSync('/input')[0];
-  const buf = fs.readFileSync('/input/' + name);
+  const inDir = process.env.INPUT_DIR ?? '/input';
+  const outDir = process.env.OUTPUT_DIR ?? '/output';
+  const name = fs.readdirSync(inDir)[0];
+  const buf = fs.readFileSync(inDir + '/' + name);
 
   let useNaive = buf.length <= 16384;
   if (!useNaive) {
@@ -148,7 +150,7 @@ function main() {
   }
 
   const out = useNaive ? naivePath(buf) : bytePath(buf);
-  fs.writeFileSync('/output/' + name.slice(0, -3) + '.out', out);
+  fs.writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out);
 }
 
 main();
