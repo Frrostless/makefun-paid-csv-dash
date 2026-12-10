@@ -137,8 +137,8 @@ function bytePath(buf) {
 }
 
 function main() {
-  const inDir = process.env.INPUT_DIR ?? '/input';
-  const outDir = process.env.OUTPUT_DIR ?? '/output';
+  const inDir = process.env.MAKEFUN_INPUT_DIR ?? process.env.INPUT_DIR ?? '/input';
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? '/output';
   const name = fs.readdirSync(inDir)[0];
   const buf = fs.readFileSync(inDir + '/' + name);
 
